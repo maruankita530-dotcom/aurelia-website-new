@@ -4,7 +4,7 @@ import { FLAGSHIP_PARAGRAPH_ENDINGS, JOURNAL_ARTICLES, HANDBAGS } from '../data/
 import { DEFAULT_OG_IMAGE, SITE_URL } from '../data/seo';
 import { HandbagCategory, JournalArticle, PageRoute } from '../types';
 import { ProductMedia, SafeImage } from './ProductMedia';
-import { InternalLink } from './InternalLink';
+import { buildRouteHref, InternalLink } from './InternalLink';
 import { FaqSection } from './FaqSection';
 
 interface JournalArticleViewProps {
@@ -35,7 +35,8 @@ export const JournalArticleView: React.FC<JournalArticleViewProps> = ({
   const heroBag = HANDBAGS.find((b) => b.image === article.heroImage);
   const [copiedLink, setCopiedLink] = useState(false);
 
-  const shareUrl = `${SITE_URL}/#/article/${encodeURIComponent(article.slug)}`;
+  const articlePath = buildRouteHref('article', { articleId: article.id });
+  const shareUrl = `${SITE_URL}${articlePath}`;
   const heroImagePath = article.heroImage || DEFAULT_OG_IMAGE;
   const shareImageUrl = heroImagePath.startsWith('http')
     ? heroImagePath
@@ -615,6 +616,38 @@ export const JournalIndexView: React.FC<JournalIndexViewProps> = ({
             )}
           </div>
         )}
+
+        {/* Editorial Guide & Internal Discovery Strip */}
+        <div className="mt-16 pt-10 border-t border-outline-variant grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+          <div className="md:col-span-5">
+            <p className="font-body text-label-sm uppercase tracking-[0.16em] text-primary mb-2">
+              About The Journal
+            </p>
+            <h2 className="font-headline text-[28px] font-medium text-on-surface leading-snug">
+              Practical Notes on Silhouettes, Leather &amp; Longevity
+            </h2>
+          </div>
+          <div className="md:col-span-7 space-y-4 font-body text-body-md text-on-surface-variant leading-relaxed">
+            <p>
+              The Aurelia Journal gathers reference essays written for women building a calm, enduring handbag wardrobe. Rather than chasing seasonal trends, each guide focuses on silhouette proportions, strap-drop ergonomics, hide selection, day-to-night styling transitions, and simple storage habits that preserve vegetable-tanned leather, Tuscan suede, and duchesse silk for years.
+            </p>
+            <p>
+              Begin with our foundational overview of seven classic women’s handbag styles, compare structured top-handles with relaxed shoulder bags inside the{' '}
+              <InternalLink route="shop" onNavigate={onNavigate} className="text-primary underline underline-offset-4 hover:text-on-surface">
+                boutique catalogue
+              </InternalLink>
+              , explore seasonal colour pairings in{' '}
+              <InternalLink route="collections" onNavigate={onNavigate} className="text-primary underline underline-offset-4 hover:text-on-surface">
+                Collections
+              </InternalLink>
+              , or read more about our materials and small-batch approach on the{' '}
+              <InternalLink route="about" onNavigate={onNavigate} className="text-primary underline underline-offset-4 hover:text-on-surface">
+                About page
+              </InternalLink>
+              .
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

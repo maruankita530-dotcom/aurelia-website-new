@@ -37,20 +37,31 @@
       name="twitter:image"
       content="https://aurelia-website-new.vercel.app/src/assets/images/bag_camille_structured_1798550927971.jpg"
     />
-    <script type="application/ld+json">
+    <script id="aurelia-jsonld" type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
             "@type": "Organization",
+            "@id": "https://aurelia-website-new.vercel.app/#organization",
             "name": "AURELIA Handbags",
             "url": "https://aurelia-website-new.vercel.app/",
-            "description": "AURELIA crafts timeless luxury women's handbags in vegetable-tanned leather, Italian suede, and Lyons silk. Private appointments across Paris, London & online."
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://aurelia-website-new.vercel.app/src/assets/images/bag_camille_structured_1798550927971.jpg"
+            },
+            "description": "AURELIA crafts timeless luxury women's handbags in vegetable-tanned leather, Italian suede, and Lyons silk, presented alongside an editorial styling and care journal."
           },
           {
             "@type": "WebSite",
+            "@id": "https://aurelia-website-new.vercel.app/#website",
             "name": "AURELIA Handbags",
-            "description": "Luxury women's handbags catalogue, seasonal collections, private appointments, and editorial styling and care journal."
+            "url": "https://aurelia-website-new.vercel.app/",
+            "description": "Luxury women's handbags catalogue, seasonal collections, private enquiries, and editorial styling and care journal.",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://aurelia-website-new.vercel.app/#organization"
+            }
           },
           {
             "@type": "FAQPage",

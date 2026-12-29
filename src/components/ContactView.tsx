@@ -380,6 +380,50 @@ export const ContactView: React.FC<ContactViewProps> = ({
             )}
           </aside>
         </div>
+
+        {/* Helpful Concierge & Appointment Notes */}
+        <div className="mt-16 pt-10 border-t border-outline-variant grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="space-y-2">
+            <h2 className="font-headline text-[24px] font-medium text-on-surface leading-snug">
+              What to Expect After Enquiring
+            </h2>
+            <p className="font-body text-body-sm text-on-surface-variant leading-relaxed">
+              Submit your preferred silhouettes, colourways, or questions using the form above. Our concierge reviews sizing, strap-drop comfort, and current small-batch availability and replies clearly with recommended next steps for private appointments or video consultations.
+            </p>
+          </div>
+          <div className="space-y-2">
+            <h2 className="font-headline text-[24px] font-medium text-on-surface leading-snug">
+              Leather Swatches &amp; Care Advice
+            </h2>
+            <p className="font-body text-body-sm text-on-surface-variant leading-relaxed">
+              Unsure between vegetable-tanned bridle leather, box calfskin, or soft sage Italian suede? Request material comparisons and care instructions before reserving a piece, or explore our{' '}
+              <InternalLink route="journal" onNavigate={onNavigate} className="text-primary underline underline-offset-4 hover:text-on-surface">
+                handbag styling and care guides
+              </InternalLink>{' '}
+              for storage and patina advice.
+            </p>
+          </div>
+          <div className="space-y-2">
+            <h2 className="font-headline text-[24px] font-medium text-on-surface leading-snug">
+              Exploring the Archive First
+            </h2>
+            <p className="font-body text-body-sm text-on-surface-variant leading-relaxed">
+              If you are still comparing everyday shoulder bags, structured top-handles, linen totes, or silk evening clutches, browse our{' '}
+              <InternalLink route="shop" onNavigate={onNavigate} className="text-primary underline underline-offset-4 hover:text-on-surface">
+                seven signature silhouettes
+              </InternalLink>
+              , view curated palettes in{' '}
+              <InternalLink route="collections" onNavigate={onNavigate} className="text-primary underline underline-offset-4 hover:text-on-surface">
+                Collections
+              </InternalLink>
+              , or visit our{' '}
+              <InternalLink route="about" onNavigate={onNavigate} className="text-primary underline underline-offset-4 hover:text-on-surface">
+                Atelier About page
+              </InternalLink>
+              .
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

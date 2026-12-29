@@ -1,0 +1,11 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/article/7-timeless-handbag-styles",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}

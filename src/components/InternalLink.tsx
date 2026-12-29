@@ -1,19 +1,30 @@
 import React from 'react';
 import { HandbagCategory, PageRoute } from '../types';
 
+export function categoryToSlug(category: HandbagCategory): string {
+  return category.toLowerCase().replace(/\s+/g, '-');
+}
+
 export function buildRouteHref(
   route: PageRoute,
   options?: { category?: HandbagCategory | 'All'; articleId?: string }
 ): string {
+  if (route === 'home') {
+    return '/home';
+  }
   if (route === 'shop') {
     return options?.category && options.category !== 'All'
-      ? `#/shop/${encodeURIComponent(options.category)}`
-      : '#/shop';
+      ? `/shop#${categoryToSlug(options.category)}`
+      : '/shop';
   }
   if (route === 'article') {
-    return `#/article/${encodeURIComponent(options?.articleId || '7-timeless-handbag-styles')}`;
+    const id = options?.articleId || '7-timeless-handbag-styles';
+    if (id === '7-timeless-handbag-styles') {
+      return '/';
+    }
+    return `/article/${encodeURIComponent(id)}`;
   }
-  return `#/${route}`;
+  return `/${route}`;
 }
 
 interface InternalLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
@@ -25,9 +36,8 @@ interface InternalLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement
 }
 
 /**
- * Semantic internal anchor link (`<a href="#/...">`) preserving SPA navigation
- * on normal left clicks while supporting keyboard navigation, right-click, and
- * open-in-new-tab behavior.
+ * Semantic internal anchor link (`<a href="/...">`) using clean, crawlable paths
+ * while preserving instant SPA navigation on normal left clicks.
  */
 export const InternalLink: React.FC<InternalLinkProps> = ({
   route,

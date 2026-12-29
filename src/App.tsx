@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { HANDBAGS, HANDBAG_CATEGORIES, JOURNAL_ARTICLES } from './data/catalog';
-import { getPageSeoMeta, updateDocumentSeo } from './data/seo';
+import { buildPageJsonLd, getPageSeoMeta, updateDocumentSeo } from './data/seo';
 import { EnquiryItem, Handbag, HandbagCategory, PageRoute, SubmittedEnquiry } from './types';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -13,6 +13,7 @@ import { ContactView } from './components/ContactView';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { SearchOverlay } from './components/SearchOverlay';
 import { EnquiryDrawer } from './components/EnquiryDrawer';
+import { buildRouteHref, categoryToSlug } from './components/InternalLink';
 
 const STORAGE_ENQUIRY_KEY = 'aurelia_enquiry_list_v1';
 const STORAGE_BOOKMARKS_KEY = 'aurelia_journal_bookmarks_v1';
@@ -27,7 +28,16 @@ function readJson<T>(key: string, fallback: T): T {
   }
 }
 
-function parseHashState(): {
+function findCategoryBySlugOrName(raw: string): HandbagCategory | 'All' {
+  const decoded = decodeURIComponent(raw).trim().toLowerCase();
+  if (!decoded) return 'All';
+  const match = HANDBAG_CATEGORIES.find(
+    (c) => c.toLowerCase() === decoded || categoryToSlug(c) === decoded
+  );
+  return match || 'All';
+}
+
+function parseLocationState(): {
   route: PageRoute;
   articleId: string;
   category: HandbagCategory | 'All';
@@ -38,27 +48,46 @@ function parseHashState(): {
     category: 'All' as HandbagCategory | 'All',
   };
   if (typeof window === 'undefined') return fallback;
-  const raw = window.location.hash.replace(/^#\/?/, '').trim();
-  if (!raw) return fallback;
 
-  const [segment, paramRaw] = raw.split('/');
-  const param = paramRaw ? decodeURIComponent(paramRaw) : '';
-
-  if (segment === 'home') return { ...fallback, route: 'home' };
-  if (segment === 'collections') return { ...fallback, route: 'collections' };
-  if (segment === 'about') return { ...fallback, route: 'about' };
-  if (segment === 'journal') return { ...fallback, route: 'journal' };
-  if (segment === 'contact') return { ...fallback, route: 'contact' };
-  if (segment === 'shop') {
-    const validCat = HANDBAG_CATEGORIES.find(
-      (c) => c.toLowerCase() === param.toLowerCase()
-    );
-    return { ...fallback, route: 'shop', category: validCat || 'All' };
+  // 1. Preserve legacy hash links (#/home, #/shop/..., #/article/...)
+  const rawHash = window.location.hash;
+  if (rawHash.startsWith('#/')) {
+    const clean = rawHash.replace(/^#\/?/, '').trim();
+    const [segment, paramRaw] = clean.split('/');
+    const param = paramRaw ? decodeURIComponent(paramRaw) : '';
+    if (segment === 'home') return { ...fallback, route: 'home' };
+    if (segment === 'collections') return { ...fallback, route: 'collections' };
+    if (segment === 'about') return { ...fallback, route: 'about' };
+    if (segment === 'journal') return { ...fallback, route: 'journal' };
+    if (segment === 'contact') return { ...fallback, route: 'contact' };
+    if (segment === 'shop') {
+      return { ...fallback, route: 'shop', category: findCategoryBySlugOrName(param) };
+    }
+    if (segment === 'article') {
+      const validArticle = JOURNAL_ARTICLES.find((a) => a.id === param || a.slug === param);
+      return {
+        ...fallback,
+        route: 'article',
+        articleId: validArticle ? validArticle.id : fallback.articleId,
+      };
+    }
   }
-  if (segment === 'article') {
-    const validArticle = JOURNAL_ARTICLES.find(
-      (a) => a.id === param || a.slug === param
-    );
+
+  // 2. Clean path-based routing (matches pre-rendered static HTML files in dist/)
+  const cleanPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (cleanPath === '/' || cleanPath === '/index.html') return fallback;
+  if (cleanPath === '/home') return { ...fallback, route: 'home' };
+  if (cleanPath === '/collections') return { ...fallback, route: 'collections' };
+  if (cleanPath === '/about') return { ...fallback, route: 'about' };
+  if (cleanPath === '/journal') return { ...fallback, route: 'journal' };
+  if (cleanPath === '/contact') return { ...fallback, route: 'contact' };
+  if (cleanPath === '/shop') {
+    const catHash = rawHash.replace(/^#/, '');
+    return { ...fallback, route: 'shop', category: findCategoryBySlugOrName(catHash) };
+  }
+  if (cleanPath.startsWith('/article/')) {
+    const slug = decodeURIComponent(cleanPath.slice('/article/'.length));
+    const validArticle = JOURNAL_ARTICLES.find((a) => a.id === slug || a.slug === slug);
     return {
       ...fallback,
       route: 'article',
@@ -68,27 +97,12 @@ function parseHashState(): {
   return fallback;
 }
 
-function buildHash(
-  route: PageRoute,
-  options?: { category?: HandbagCategory | 'All'; articleId?: string }
-): string {
-  if (route === 'shop') {
-    return options?.category && options.category !== 'All'
-      ? `#/shop/${encodeURIComponent(options.category)}`
-      : '#/shop';
-  }
-  if (route === 'article') {
-    return `#/article/${encodeURIComponent(options?.articleId || '7-timeless-handbag-styles')}`;
-  }
-  return `#/${route}`;
-}
-
 export default function App() {
-  const initialHash = parseHashState();
-  // Default view (empty hash) faithfully opens the Stitch-exported flagship Journal article
-  const [route, setRoute] = useState<PageRoute>(initialHash.route);
-  const [activeArticleId, setActiveArticleId] = useState<string>(initialHash.articleId);
-  const [shopCategory, setShopCategory] = useState<HandbagCategory | 'All'>(initialHash.category);
+  const initialLocation = parseLocationState();
+  // Default view (root path "/") faithfully opens the Stitch-exported flagship Journal article
+  const [route, setRoute] = useState<PageRoute>(initialLocation.route);
+  const [activeArticleId, setActiveArticleId] = useState<string>(initialLocation.articleId);
+  const [shopCategory, setShopCategory] = useState<HandbagCategory | 'All'>(initialLocation.category);
   const [inspectedBag, setInspectedBag] = useState<Handbag | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [enquiryDrawerOpen, setEnquiryDrawerOpen] = useState(false);
@@ -154,23 +168,27 @@ export default function App() {
       category: shopCategory,
       articleId: activeArticleId,
     });
-    updateDocumentSeo(seoMeta);
+    const jsonLd = buildPageJsonLd(route, {
+      category: shopCategory,
+      articleId: activeArticleId,
+    });
+    updateDocumentSeo(seoMeta, jsonLd);
   }, [route, activeArticleId, shopCategory]);
 
-  // Sync browser back/forward hash navigation
+  // Sync browser back/forward navigation across path and legacy hash URLs
   useEffect(() => {
-    const syncFromHash = () => {
-      const parsed = parseHashState();
+    const syncFromLocation = () => {
+      const parsed = parseLocationState();
       setRoute(parsed.route);
       setActiveArticleId(parsed.articleId);
       setShopCategory(parsed.category);
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
-    window.addEventListener('hashchange', syncFromHash);
-    window.addEventListener('popstate', syncFromHash);
+    window.addEventListener('hashchange', syncFromLocation);
+    window.addEventListener('popstate', syncFromLocation);
     return () => {
-      window.removeEventListener('hashchange', syncFromHash);
-      window.removeEventListener('popstate', syncFromHash);
+      window.removeEventListener('hashchange', syncFromLocation);
+      window.removeEventListener('popstate', syncFromLocation);
     };
   }, []);
 
@@ -201,12 +219,13 @@ export default function App() {
         setActiveArticleId(resolvedArticleId);
       }
       setRoute(nextRoute);
-      const nextHash = buildHash(nextRoute, {
+      const nextUrl = buildRouteHref(nextRoute, {
         category: resolvedCategory,
         articleId: resolvedArticleId,
       });
-      if (window.location.hash !== nextHash) {
-        window.history.pushState(null, '', nextHash);
+      const currentUrl = window.location.pathname + window.location.hash;
+      if (currentUrl !== nextUrl) {
+        window.history.pushState(null, '', nextUrl);
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
@@ -215,9 +234,10 @@ export default function App() {
 
   const handleSelectShopCategory = useCallback((category: HandbagCategory | 'All') => {
     setShopCategory(category);
-    const nextHash = buildHash('shop', { category });
-    if (window.location.hash !== nextHash) {
-      window.history.replaceState(null, '', nextHash);
+    const nextUrl = buildRouteHref('shop', { category });
+    const currentUrl = window.location.pathname + window.location.hash;
+    if (currentUrl !== nextUrl) {
+      window.history.replaceState(null, '', nextUrl);
     }
   }, []);
 

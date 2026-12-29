@@ -206,8 +206,18 @@ export const ShopView: React.FC<ShopViewProps> = ({
           })}
         </div>
 
+        {/* Material & Fit Overview */}
+        <div className="mt-14 pt-10 border-t border-outline-variant max-w-3xl space-y-3">
+          <h2 className="font-headline text-[28px] font-medium text-on-surface leading-snug">
+            Selecting a Silhouette Built for Daily Wear
+          </h2>
+          <p className="font-body text-body-md text-on-surface-variant leading-relaxed">
+            Every AURELIA handbag is proportioned around what you actually carry—from compact evening clutches that frame formal tailoring to structured top-handles and flax-linen totes engineered for books, travel notes, and daily essentials. Vegetable-tanned European bridle hides soften gradually with age, while brushed antique brass hardware develops a quiet patina rather than peeling or tarnishing under regular wear.
+          </p>
+        </div>
+
         {/* Helpful Internal Links Strip */}
-        <div className="mt-16 pt-10 border-t border-outline-variant grid grid-cols-1 md:grid-cols-3 gap-6 text-body-sm">
+        <div className="mt-10 pt-10 border-t border-outline-variant grid grid-cols-1 md:grid-cols-3 gap-6 text-body-sm">
           <div>
             <h2 className="font-headline text-[22px] text-on-surface mb-1">Seasonal Capsules</h2>
             <p className="text-on-surface-variant mb-2">

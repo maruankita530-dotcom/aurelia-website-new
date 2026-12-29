@@ -97,6 +97,9 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate }) => {
               </div>
             ))}
           </div>
+          <p className="mt-8 font-body text-body-md text-on-surface-variant leading-relaxed max-w-3xl">
+            Every piece leaves our workshop with a breathable cotton dust bag, acid-free tissue shaping inserts, and a material care card detailing how to brush Italian suede, condition vegetable-tanned bridle leather, and preserve Lyons silk satin over decades of regular use. Our atelier also supports complimentary strap adjustments and hardware inspection so cherished silhouettes stay in active rotation rather than being replaced season after season.
+          </p>
         </div>
 
         <div className="pt-14 grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
