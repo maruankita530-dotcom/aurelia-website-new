@@ -1,8 +1,7 @@
 # AURELIA Handbags — robots.txt
-# Replace YOUR-VERCEL-DOMAIN.vercel.app with your actual deployed Vercel URL.
 
 User-agent: *
 Allow: /
 
 # Allow search engine crawlers to access public website pages, stylesheets, scripts, and images.
-Sitemap: https://YOUR-VERCEL-DOMAIN.vercel.app/sitemap.xml
+Sitemap: https://aurelia-website-new.vercel.app/sitemap.xml

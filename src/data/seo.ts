@@ -10,8 +10,7 @@ export interface PageSeoMeta {
 }
 
 export const SITE_NAME = 'AURELIA Handbags';
-// Replace with your live Vercel deployment URL once published (keep in sync with index.html, robots.txt & sitemap.xml).
-export const SITE_URL = 'https://YOUR-VERCEL-DOMAIN.vercel.app';
+export const SITE_URL = 'https://aurelia-website-new.vercel.app';
 export const DEFAULT_OG_IMAGE = '/src/assets/images/bag_camille_structured_1798550927971.jpg';
 export const DEFAULT_OG_IMAGE_ALT =
   'The Camille Structured Handle luxury leather handbag by AURELIA in deep burgundy bridle leather.';
