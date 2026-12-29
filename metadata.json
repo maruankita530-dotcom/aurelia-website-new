@@ -1,0 +1,6 @@
+{
+  "name": "AURELIA Handbags",
+  "description": "The Aurelia Journal and boutique handbag catalogue featuring seven timeless silhouettes, private enquiries, and seasonal atelier collections.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

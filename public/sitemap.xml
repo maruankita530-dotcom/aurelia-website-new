@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AURELIA Handbags — sitemap.xml
+  IMPORTANT:
+  1. Replace YOUR-VERCEL-DOMAIN.vercel.app with your actual deployed Vercel domain.
+  2. This website currently uses hash-based client routing (#/home, #/shop, #/collections,
+     #/about, #/journal, #/contact). Search engines ignore URL fragments (#...), so hash
+     URLs are NOT listed here as active <url> entries because they are not independently
+     indexable pages.
+  3. Recommended upgrade for individual indexable URLs: migrate to path-based routing
+     (e.g. React Router BrowserRouter + Vercel SPA rewrites) or pre-render/SSR routes,
+     then uncomment the clean-path URLs below.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Currently indexable root entry (serves the React/Vite single-page application) -->
+  <url>
+    <loc>https://YOUR-VERCEL-DOMAIN.vercel.app/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!--
+    PLANNED CLEAN-PATH URLS — Uncomment ONLY after migrating from hash routing
+    to path-based routing (or pre-rendering) and updating the domain above:
+
+  <url>
+    <loc>https://YOUR-VERCEL-DOMAIN.vercel.app/home</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://YOUR-VERCEL-DOMAIN.vercel.app/shop</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://YOUR-VERCEL-DOMAIN.vercel.app/collections</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://YOUR-VERCEL-DOMAIN.vercel.app/about</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://YOUR-VERCEL-DOMAIN.vercel.app/journal</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://YOUR-VERCEL-DOMAIN.vercel.app/contact</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  -->
+</urlset>
